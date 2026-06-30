@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From A Pen To Forever ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+        #stars { position: fixed; width: 100%; height: 100%; background: black; overflow: hidden; z-index: 1; }
+        .star { position: absolute; background: white; width: 3px; height: 3px; border-radius: 50%; animation: twinkle 2s infinite; }
+        .container { text-align: center; z-index: 2; max-width: 600px; padding: 20px; position: relative; }
+        h1 { font-size: 36px; margin-bottom: 20px; color: #ff4da6; text-shadow: 0 0 20px #ff4da6; }
+        .content-text { font-size: 22px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 15px 35px; font-size: 20px; border: none; border-radius: 40px;
+            background: #ff4da6; color: white; cursor: pointer; transition: .4s;
+            box-shadow: 0 0 15px rgba(255, 77, 166, 0.4);
+        }
+        button:hover { transform: scale(1.05); box-shadow: 0 0 30px #ff4da6; }
+        
+        .restart-btn {
+            background: transparent;
+            border: 2px solid #ff4da6;
+            color: #ff4da6;
+            font-size: 16px;
+            padding: 10px 25px;
+        }
+        .restart-btn:hover { background: #ff4da6; color: white; }
+
+        .image-placeholder { width: 220px; height: 220px; margin: 0 auto 30px auto; border-radius: 15px; overflow: hidden; box-shadow: 0 0 20px #ff4da6; }
+        .image-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+        .hidden { display: none !important; }
+        @keyframes twinkle { 50% { opacity: .2; } }
+
+        /* --- CUTENESS METER STYLES --- */
+        .slider-container {
+            margin: 25px 0 40px 0;
+            background: rgba(255, 77, 166, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 77, 166, 0.3);
+        }
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            outline: none;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ff4da6;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff4da6;
+        }
+        .meter-label { font-size: 20px; color: #ff4da6; font-weight: bold; margin-top: 10px; }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            bottom: -50px;
+            animation: riseUp linear forwards;
+        }
+        @keyframes riseUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-105vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="container">
+        <h1>Hello Beautiful ❤️</h1>
+        <p class="content-text">Sabse pehle ek kaam karo...<br>👉 Smile Karo 😊</p>
+        <button onclick="startJourney()">Smile Kar Li 😄</button>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <p class="content-text">Acha ji... sach mein smile ki ya bas button daba diya? 🤨😂</p>
+        <button onclick="nextPage(2, 3)">Sach Mein 😁</button>
+    </div>
+
+    <div id="page3" class="container hidden">
+        <div class="image-placeholder">
+            <img src="teddy.jpg" alt="🧸">
+        </div>
+        <p class="content-text">Yeh teddy tumhare liye 🧸❤️</p>
+        
+        <div class="slider-container">
+            <p style="font-size: 18px; margin-bottom: 10px;">Apna Cuteness Level Select Karo: 😍</p>
+            <input type="range" min="0" max="100" value="50" class="slider" id="cuteSlider" oninput="updateMeter(this.value)">
+            <div class="meter-label">Level: <span id="meterValue">50%</span> 💖</div>
+        </div>
+
+        <button onclick="nextPage(3, 4)">Aage badhiye beautiful girl hum apke sath haii ❤️</button>
+    </div>
+
+    <div id="page4" class="container hidden">
+        <p class="content-text">Ek baat bataun?<br>Tum meri favourite notification ho. 📱❤️</p>
+        <button onclick="nextPage(4, 5)">Aur Batao 😌</button>
+    </div>
+
+    <div id="page5" class="container hidden">
+        <h1>😂 Cute Joke</h1>
+        <p class="content-text">Google ko sab kuch dhoondna padta hai...<br>Mujhe nahi.<br>Mujhe toh tum mil gayi. ❤️</p>
+        <button onclick="nextPage(5, 6)">Hehe 😂</button>
+    </div>
+
+    <div id="page6" class="container hidden">
+        <h1>💌 Message</h1>
+        <p class="content-text">"Kabhi kabhi main perfect nahi hota, kabhi kabhi pareshan bhi karta hoon, lekin ek cheez hamesha sach rahegi... tum mere liye bahut special ho. ❤️"</p>
+        <button onclick="nextPage(6, 7)">Aage Chalo 🌹</button>
+    </div>
+
+    <div id="page7" class="container hidden">
+        <h1>🌙 Khubsurat Sach</h1>
+        <p class="content-text">
+            "Uss aasmaan ke chand mein bhi thoda sa daag hai... 🌙<br>
+            Par aapke is pyaare se chehre par ek bhi daag nahi hai." 😍❤️
+        </p>
+        <button onclick="nextPage(7, 8)">Ek Aur Suno ✨</button>
+    </div>
+
+    <div id="page8" class="container hidden">
+        <h1>🌹 Shayari</h1>
+        <p class="content-text">
+            "Na koi aur ghar chahiye, na koi aur jahaan,<br>
+            Tumhare dil mein jo jagah mili, wahi mera aashiyaan.<br>
+            Dhadkanein badh si jaati hain tere paas aane se,<br>
+            Ab toh sukoon bhi milta hai bas tere muskuraane se." ❤️
+        </p>
+        <button onclick="nextPage(8, 9)">Last Surprise 🎁</button>
+    </div>
+
+    <div id="page9" class="container hidden">
+        <h1>🖊️ Yeh lijiye aapke liye ek message...</h1>
+        <p class="content-text" style="font-size: 18px; text-align: left; max-width: 500px; margin: 0 auto 40px auto;">
+            I love you & I will always be there for you... ❤️<br><br>
+            Yaar, ek black pen se shuru hui thi hamari kahani. Woh ek Pentonic black pen... 🖊️ Mujhe aaj bhi yaad hai woh din jab tumne pehli baar class mein enter kiya tha. Ek cute si ladki apna bag leke aa rahi thi, aur jab maine pehli baar tumhari aankhon mein dekha... main bas dekhta reh gaya. 😍<br><br>
+            <i>"Ab woh chand hi kya, jo apse jalke suraj na bana ho..."</i> 🌙✨
+        </p>
+        <button onclick="nextPage(9, 10)">Our Forever ❤️</button>
+    </div>
+
+    <div id="page10" class="container hidden">
+        <h1>❤️❤️<br>Thank You For Being In My Life</h1>
+        <p class="content-text">"Agar kabhi koi puche mera ghar kahan hai, toh main kahunga... jahan tumhara dil hai. ❤️"</p>
+        <div class="btn-group">
+            <button onclick="finalAction()">I Love You ❤️</button>
+            <button class="restart-btn" onclick="restartStory()">Start Again 😄</button>
+        </div>
+    </div>
+
+    <script>
+        // Star Background
+        const starsContainer = document.getElementById("stars");
+        for (let i = 0; i < 150; i++) {
+            let star = document.createElement("div");
+            star.classList.add("star");
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.animationDuration = (Math.random() * 3 + 1) + "s";
+            starsContainer.appendChild(star);
+        }
+
+        // Music & Navigation Start
+        function startJourney() {
+            document.getElementById("bgMusic").play().catch(e => console.log("Audio play blocked by browser"));
+            nextPage(1, 2);
+        }
+
+        function nextPage(current, next) {
+            document.getElementById(`page${current}`).classList.add('hidden');
+            document.getElementById(`page${next}`).classList.remove('hidden');
+        }
+
+        // Cuteness Slider Effects
+        function updateMeter(val) {
+            document.getElementById("meterValue").innerText = val + "%";
+            if(val > 80) {
+                spawnHearts();
+            }
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<5; i++) {
+                let heart = document.createElement("div");
+                heart.classList.add("floating-heart");
+                heart.innerHTML = "💖";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animation = `riseUp ${Math.random() * 2 + 2}s ease-in forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 4000);
+            }
+        }
+
+        function finalAction() { 
+            alert("❤️ Love you always! Thank you for making my world beautiful. ❤️"); 
+        }
+
+        function restartStory() {
+            document.getElementById("page10").classList.add('hidden');
+            document.getElementById("page1").classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
